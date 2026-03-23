@@ -1,0 +1,24 @@
+import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
+import { MongooseModule } from '@nestjs/mongoose';
+import { UserModule } from './user/user.module';
+import { AuthModule } from './auth/auth.module';
+import { FriendshipModule } from './friendship/friendship.module';
+import { MomentModule } from './moment/moment.module';
+import { ChatModule } from './chat/chat.module';
+
+@Module({
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+    }),
+
+    MongooseModule.forRoot(process.env.MONGO_URI as string),
+    UserModule,
+    AuthModule,
+    FriendshipModule,
+    MomentModule,
+    ChatModule,
+  ],
+})
+export class AppModule {}
